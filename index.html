@@ -9,62 +9,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        body {
-            background: var(--bg-deep);
-            color: var(--text);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-        }
-
         .admin-layout {
             display: grid;
             grid-template-columns: 280px 1fr;
             min-height: 100vh;
+            position: relative;
+            z-index: 10;
         }
 
         .sidebar {
             background: var(--bg-card);
-            backdrop-filter: blur(60px) saturate(200%);
-            -webkit-backdrop-filter: blur(60px) saturate(200%);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
             border-right: 1px solid var(--border);
             padding: 40px 24px;
             position: sticky;
             top: 0;
             height: 100vh;
-            z-index: 10;
         }
-
+        
         .main-content {
             padding: 60px 40px;
-            overflow-y: auto;
-        }
-
-        .admin-nav-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 16px 20px;
-            color: var(--text-muted);
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            margin-bottom: 8px;
-            transition: all 0.4s var(--spring);
-            font-weight: 600;
-            font-family: 'Outfit', sans-serif;
-            border: 1px solid transparent;
-        }
-
-        .admin-nav-item:hover {
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateX(4px);
-        }
-
-        .admin-nav-item.active {
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(129, 140, 248, 0.15));
-            color: var(--accent);
-            border-color: var(--border-glow);
-            box-shadow: 0 8px 16px -4px rgba(34, 211, 238, 0.2);
         }
 
         #adminNav {
@@ -76,93 +41,6 @@
             border: none !important;
             padding: 0 !important;
             backdrop-filter: none !important;
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 32px;
-            transition: all 0.5s var(--spring);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            border-color: var(--accent-glow);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .stat-value {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff, var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .section-panel {
-            display: none;
-            animation: fadeUpIn 0.6s var(--gentle);
-        }
-
-        .section-panel.active {
-            display: block;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 8px;
-        }
-
-        th {
-            text-align: left;
-            padding: 16px 20px;
-            color: var(--text-muted);
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border: none;
-        }
-
-        td {
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        td:first-child {
-            border-left: 1px solid var(--border);
-            border-top-left-radius: 12px;
-            border-bottom-left-radius: 12px;
-        }
-
-        td:last-child {
-            border-right: 1px solid var(--border);
-            border-top-right-radius: 12px;
-            border-bottom-right-radius: 12px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 14px 20px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            background: var(--bg-input);
-            color: #fff;
-            transition: all 0.3s;
-        }
-
-        .form-input:focus {
-            border-color: var(--accent);
-            background: rgba(255, 255, 255, 0.05);
-            outline: none;
-            box-shadow: 0 0 0 4px var(--accent-glow);
         }
     </style>
 </head>
